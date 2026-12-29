@@ -1,111 +1,113 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-<head>
+  <head>
     <title>latihan flexbox</title>
     <style>
-        .awalan {
+      .awalan {
+        padding: 20px;
+        text-align: left;
+        font-size: 30px;
+        font-family:
+          "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif;
+      }
 
-            padding: 20px;
-            text-align: left;
-            font-size: 30px;
-            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+      body {
+        font-family: monospace;
+        background-color: rgb(92, 105, 102);
+      }
 
-        }
+      .wadah {
+        width: 100%;
+        gap: 15px;
+        justify-content: center;
+        display: flex;
+        flex-wrap: wrap;
+      }
 
-        body {
-            font-family: monospace;
-            background-color: rgb(92, 105, 102);
-        }
+      .kartu {
+        background-color: rgb(61, 190, 162);
+        padding: 20px;
+        border-radius: 10px;
+        flex: 1 1 150px;
+      }
 
-        .wadah {
-            width: 100%;
-            gap: 15px;
-            justify-content: center;
-            display: flex;
-            flex-wrap: wrap;
-        }
-
-        .kartu {
-            background-color: rgb(61, 190, 162);
-            padding: 20px;
-            border-radius: 10px;
-            flex: 1 1 150px;
-
-        }
-
-        body.gelap {
-            background-color: #111;
-            color: white;
-        }
+      body.gelap {
+        background-color: #111;
+        color: white;
+      }
     </style>
+  </head>
 
-</head>
-
-
-
-<body>
+  <body>
     <h1 class="awalan">Skill Saya</h1>
     <button id="tombol">Mode gelap</button>
-    <div class="wadah">
-        <div class="kartu">
-            <h3>Figma</h3>
-            <P>skill aku dapat membuat aplikasi berebentuk prototype di figma</P>
-            <a href="#">lihat skill</a>
-        </div>
-        <div class="kartu">
-            <h3>Photoshop</h3>
-            <P>skill aku dapat membuat desain grafis di photoshop</P>
-            <a href="#">lihat skill</a>
-        </div>
-        <div class="kartu">
-            <h3>C++</h3>
-            <P>skill aku dapat membuat aplikasi berbasis C++</P>
-            <a href="#">lihat skill</a>
-        </div>
-    </div>
+    <div class="wadah" id="wadah"></div>
 
     <h2>Hubungi saya</h2>
-    
+
     <form id="form">
-        <label for = "nama">nama</label>
-        <input type = "text" id = "nama">
+      <label for="nama">nama</label>
+      <input type="text" id="nama" />
 
-    <p> <label for = "email">email</label>
-        <input type = "email" id = "email">
-    </p>
+      <p>
+        <label for="email">email</label>
+        <input type="email" id="email" />
+      </p>
 
-        <button type = "submit">kirim</button>
+      <button type="submit">kirim</button>
     </form>
     <p id="pesan"></p>
 
     <script>
-        const tombol = document.getElementById('tombol');
-        tombol.addEventListener('click', function () {
-            document.body.classList.toggle('gelap');
-            if (document.body.classList.contains('gelap')) {
-                tombol.textContent = 'Mode terang';
-            } else {
-                tombol.textContent = 'Mode gelap';
-            }
+      const project = [
+        {
+          judul: "figma",
+          isi: "skill aku dapat membuat aplikasi berebentuk prototype di figma",
+        },
+        {
+          judul: "photoshop",
+          isi: "skill aku dapat membuat desain grafis di photoshop",
+        },
+        {
+          judul: "c++",
+          isi: "skill aku dapat membuat aplikasi berbasis C++",
+        },
+      ];
 
-        });
-        const form = document.getElementById("form");
-        const pesan = document.getElementById("pesan");
+      const wadah = document.getElementById("wadah");
 
-        form.addEventListener("submit", function (e) { 
-            e.preventDefault();
-            const nama = document.getElementById("nama").value;
-            const email = document.getElementById("email").value;     
+      for (let i = 0; i < project.length; i++) {
+        wadah.innerHTML +=
+          '<div class = "kartu"><h3>' +
+          project[i].judul +
+          "</h3><p>" +
+          project[i].isi +
+          "</p></div>";
+      }
 
-            if (nama === "" || email === ""){
-                pesan.textContent = 'semua harus di isi';
-            } else {
-                pesan.textContent = 'terima kasih, ' + nama;
-            }
+      const tombol = document.getElementById("tombol");
+      tombol.addEventListener("click", function () {
+        document.body.classList.toggle("gelap");
+        if (document.body.classList.contains("gelap")) {
+          tombol.textContent = "Mode terang";
+        } else {
+          tombol.textContent = "Mode gelap";
+        }
+      });
+      const form = document.getElementById("form");
+      const pesan = document.getElementById("pesan");
 
-        });
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const nama = document.getElementById("nama").value;
+        const email = document.getElementById("email").value;
 
+        if (nama === "" || email === "") {
+          pesan.textContent = "semua harus di isi";
+        } else {
+          pesan.textContent = "terima kasih, " + nama;
+        }
+      });
     </script>
-
-</body>
+  </body>
 </html>
